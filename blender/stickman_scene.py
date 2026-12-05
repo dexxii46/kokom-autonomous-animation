@@ -1,12 +1,14 @@
 import bpy, math, sys, argparse
 from pathlib import Path
 from mathutils import Vector
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 def args_after_dash():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    p = argparse.ArgumentParser(); p.add_argument("--background-image", required=True); p.add_argument("--blend-output", required=True); p.add_argument("--render-dir", required=True)
+    p = argparse.ArgumentParser(); p.add_argument("--background-image"); p.add_argument("--blend-output", required=True); p.add_argument("--render-dir", required=True)
     p.add_argument("--samples", type=int, default=16, help="EEVEE render samples; lower = faster on CPU-only cloud machines")
     p.add_argument("--frame-end", type=int, default=150, help="Last frame to render (150 = 5 s at 30 fps)")
+    p.add_argument("--set", choices=["image", "bedroom"], default="image", help="image = Gemini background plate; bedroom = procedural 3D room (free)")
     p.add_argument("--shot", choices=sorted(SHOTS), default="wide", help="Camera preset; all shots reuse the same background plate")
     return p.parse_args(argv)
 
@@ -75,12 +77,15 @@ def main():
     s.eevee.taa_render_samples = a.samples
     s.render.image_settings.file_format = "PNG"; s.render.filepath = str(Path(a.render_dir) / "frame_")
     dark = mat("StickmanDark", (.025,.025,.035)); white = mat("HeadWhite", (.95,.95,.92)); black = mat("FaceBlack", (.005,.005,.005)); blue = mat("TorsoBlue", (.08,.25,.8))
-    contact_shadow()
-    img_path = Path(a.background_image)
-    if img_path.exists():
-        background_plate(bpy.data.images.load(str(img_path), check_existing=True))
+    if a.set == "bedroom":
+        from bedroom_set import build_bedroom
+        build_bedroom(s)
     else:
-        raise SystemExit(f"Background image not found: {img_path}")
+        contact_shadow()
+        img_path = Path(a.background_image or "")
+        if not a.background_image or not img_path.exists():
+            raise SystemExit(f"Background image not found: {img_path}")
+        background_plate(bpy.data.images.load(str(img_path), check_existing=True))
     head=sphere("Character_Head",(0,0,2.55),(.48,.48,.48),white); sphere("Character_Torso",(0,0,1.55),(.34,.23,.58),blue)
     sphere("Eye_L",(-.16,-.425,2.62),(.045,.035,.075),black); sphere("Eye_R",(.16,-.425,2.62),(.045,.035,.075),black)
     rod("Mouth",(-.08,-.45,2.43),(.08,-.45,2.43),.018,black)
@@ -95,9 +100,13 @@ def main():
     bpy.ops.object.camera_add(location=loc); cam=bpy.context.object; target=Vector(look); cam.rotation_euler=(target-cam.location).to_track_quat("-Z","Y").to_euler(); cam.data.lens=lens; s.camera=cam
     if fstop:  # cinematic depth of field: character sharp, background softly blurred
         cam.data.dof.use_dof = True; cam.data.dof.focus_distance = (target-cam.location).length; cam.data.dof.aperture_fstop = fstop
-    bpy.ops.object.light_add(type="AREA", location=(-3,-4,7)); bpy.context.object.data.energy=850; bpy.context.object.data.shape="DISK"; bpy.context.object.data.size=5
-    bpy.ops.object.light_add(type="AREA", location=(4,1,5)); bpy.context.object.data.energy=400; bpy.context.object.data.size=4
-    s.view_settings.view_transform="Standard"; s.view_settings.look="None"
+    key, fill = (420, 140) if a.set == "bedroom" else (850, 400)  # dimmer, night-time key light inside the room
+    bpy.ops.object.light_add(type="AREA", location=(-3,-4,6.5)); bpy.context.object.data.energy=key; bpy.context.object.data.shape="DISK"; bpy.context.object.data.size=5
+    bpy.ops.object.light_add(type="AREA", location=(3,-1,5)); bpy.context.object.data.energy=fill; bpy.context.object.data.size=4
+    if a.set == "bedroom":  # filmic tone mapping for the lit 3D room
+        s.view_settings.view_transform="AgX"; s.view_settings.look="AgX - Medium High Contrast"
+    else:  # keep Gemini plate colours exactly as generated
+        s.view_settings.view_transform="Standard"; s.view_settings.look="None"
     Path(a.blend_output).parent.mkdir(parents=True,exist_ok=True); bpy.ops.wm.save_as_mainfile(filepath=a.blend_output); bpy.ops.render.render(animation=True)
 
 if __name__ == "__main__": main()

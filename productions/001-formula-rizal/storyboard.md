@@ -17,6 +17,8 @@ Setting: one simple 3D bedroom (bed, bedside lamp, small table), soft night ligh
 | 10 | 52–56 s **CTA** | "Tidur yang berkualiti bermula sebelum mata terpejam. Komen 'TIDUR' untuk lebih banyak tips!" | Komen **TIDUR** | Stickman waves from bed, speech bubble "TIDUR". |
 
 ## Assets
+- **Decision (5 Dec 2026):** Gemini image generation is unavailable on the free tier, so the bedroom is built as a free
+  procedural 3D set in Blender (`blender/bedroom_set.py`). Real geometry: every camera angle works.
 - Gemini background: 1 bedroom background plate for all scenes (Phase 1 needs only this one image).
 - Blender props to model later: bed, lamp, phone, prayer beads, alarm clocks, letter blocks.
 - Voiceover: ElevenLabs cloned voice "Suara Aku" (`hkFe0NQxVRn7UQ6sL1FT`), Malay, ~620 characters (Phase 2).

@@ -18,6 +18,7 @@
 ## Visual consistency
 - The stickman is built only from code in `blender/stickman_scene.py`; Gemini never draws characters, so he looks identical in every scene.
 - One 9:16 Gemini background plate is reused across shots via camera presets (`--shot wide|medium|close|angle`).
+- Free alternative (current choice, Gemini key is on the free tier with 0 image quota): procedural 3D sets in Blender (`blender/bedroom_set.py`, `--set bedroom`). Preview with `scripts/preview_set.py`, which sets approval to `pending`; the same approval gate applies.
 
 ## Workflow
 1. Receive one title.
