@@ -79,3 +79,10 @@ Suggested prompt:
 
 ## Cost controls
 Phase 1 makes one image-generation call per test and does not call Kling/Higgsfield. Confirm current Gemini API model availability and pricing in Google AI Studio before batch usage. This is a local starter kit, not a deployed cloud service. A 5-second test does not prove 5 videos/day throughput; benchmark rendering and asset cost first.
+
+## Cloud mode (phone-controlled, no local computer)
+Runs inside a Claude Code cloud session. The environment's setup script installs Blender 4.5 LTS, FFmpeg and the Python packages, and creates a placeholder `.env`.
+- `GEMINI_API_KEY` is **not** stored in the repo or in `.env`. It is saved as a network secret on the cloud environment (host `generativelanguage.googleapis.com`, header `x-goog-api-key`) and injected by the proxy; `.env` holds only the placeholder `injected-by-cloud-proxy`.
+- No GPU: EEVEE renders on CPU at ~14 s/frame with `RENDER_SAMPLES=16` (default), so the 5-second POC takes ~35 minutes.
+- `scripts/run_blender_poc.py` renders the 150 frames and then builds `output/kokom_poc.mp4` with FFmpeg.
+- ElevenLabs voiceover (Phase 2) runs through Claude's ElevenLabs connector, not from the Python scripts.

@@ -5,6 +5,8 @@ from mathutils import Vector
 def args_after_dash():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     p = argparse.ArgumentParser(); p.add_argument("--background-image", required=True); p.add_argument("--blend-output", required=True); p.add_argument("--render-dir", required=True)
+    p.add_argument("--samples", type=int, default=16, help="EEVEE render samples; lower = faster on CPU-only cloud machines")
+    p.add_argument("--frame-end", type=int, default=150, help="Last frame to render (150 = 5 s at 30 fps)")
     return p.parse_args(argv)
 
 def mat(name, color):
@@ -26,7 +28,8 @@ def rod(name, a, b, radius, material):
 
 def main():
     a = args_after_dash(); bpy.ops.object.select_all(action="SELECT"); bpy.ops.object.delete(use_global=False)
-    s = bpy.context.scene; s.render.engine = "BLENDER_EEVEE_NEXT"; s.render.resolution_x = 1080; s.render.resolution_y = 1920; s.render.resolution_percentage = 100; s.render.fps = 30; s.frame_start = 1; s.frame_end = 150
+    s = bpy.context.scene; s.render.engine = "BLENDER_EEVEE_NEXT"; s.render.resolution_x = 1080; s.render.resolution_y = 1920; s.render.resolution_percentage = 100; s.render.fps = 30; s.frame_start = 1; s.frame_end = a.frame_end
+    s.eevee.taa_render_samples = a.samples
     s.render.image_settings.file_format = "PNG"; s.render.filepath = str(Path(a.render_dir) / "frame_")
     dark = mat("StickmanDark", (.025,.025,.035)); white = mat("HeadWhite", (.95,.95,.92)); black = mat("FaceBlack", (.005,.005,.005)); blue = mat("TorsoBlue", (.08,.25,.8)); floor = mat("Ground", (.16,.17,.19))
     bpy.ops.mesh.primitive_plane_add(size=200, location=(0,0,0)); bpy.context.object.data.materials.append(floor)
