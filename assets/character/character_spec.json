@@ -1,0 +1,9 @@
+{
+  "design": "A_flat_3D_stickman",
+  "head": {"shape": "sphere", "color": "off_white", "large_relative_to_body": true},
+  "face": {"eyes": "minimal_black_oval", "mouth": "simple_line"},
+  "limbs": {"shape": "thin_cylinders", "color": "near_black"},
+  "torso": {"shape": "rounded_primitive", "default_color": "blue"},
+  "style": "flat_shaded_3D",
+  "consistency_rules": ["Keep head size and eye spacing consistent", "Keep limb thickness consistent", "Do not change silhouette without explicit approval"]
+}
