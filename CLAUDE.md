@@ -4,8 +4,15 @@
 - Design A: flat 3D stickman; large off-white round head, minimal black face, thin near-black limbs, simple flat-shaded torso.
 - Character exists in a 3D environment.
 - Vertical 9:16, 1080x1920, 30fps.
-- Phase 1: one 5-second POC. Later target: 30–45 seconds.
+- Phase 1: one 5-second POC. Production target: 50–60 seconds (see Story blueprint).
 - Approval mode: user must explicitly approve generated assets before rendering.
+
+## Story blueprint (user-defined, locked)
+- Language: Malay (Bahasa Melayu) for narration, script and captions.
+- Duration: 50–60 seconds per video.
+- Hook: the first 3 seconds; narration must open with "Bayangkan..." or "Pernah tak...".
+- Structure: hook (0–3 s) → story progression → payoff/ending within 50–60 s.
+- Phase 1 POC: the 5-second test renders the opening, i.e. the 3-second hook plus the first beat.
 
 ## Workflow
 1. Receive one title.

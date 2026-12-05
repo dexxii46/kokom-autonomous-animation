@@ -4,7 +4,7 @@
 **Approval:** User approval required for each generated scene asset.  
 **Phase 1 target:** one 5-second vertical proof-of-concept shot.
 
-This starter project demonstrates the title → Gemini background → explicit approval → Blender render path. It is not yet a complete 30–45 second production system. Production facial rigging, lip-sync, ElevenLabs rendering, captions, Google Drive upload and multi-scene orchestration are later phases.
+This starter project demonstrates the title → Gemini background → explicit approval → Blender render path. It is not yet a complete 50–60 second production system. Production facial rigging, lip-sync, ElevenLabs rendering, captions, Google Drive upload and multi-scene orchestration are later phases.
 
 ## Architecture
 1. Claude writes a short scene plan from a title.
