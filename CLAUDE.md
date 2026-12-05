@@ -13,6 +13,11 @@
 - Hook: the first 3 seconds; narration must open with "Bayangkan..." or "Pernah tak...".
 - Structure: hook (0–3 s) → story progression → payoff/ending within 50–60 s.
 - Phase 1 POC: the 5-second test renders the opening, i.e. the 3-second hook plus the first beat.
+- Voiceover: ElevenLabs cloned voice "Suara Aku" (voice_id `hkFe0NQxVRn7UQ6sL1FT`, Malay) through Claude's ElevenLabs connector. Ask before generating speech (uses credits).
+
+## Visual consistency
+- The stickman is built only from code in `blender/stickman_scene.py`; Gemini never draws characters, so he looks identical in every scene.
+- One 9:16 Gemini background plate is reused across shots via camera presets (`--shot wide|medium|close|angle`).
 
 ## Workflow
 1. Receive one title.

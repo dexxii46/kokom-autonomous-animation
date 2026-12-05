@@ -13,7 +13,7 @@ script = ROOT / "blender" / "stickman_scene.py"
 blend = ROOT / "output" / "blender" / "stickman_poc.blend"
 renders = ROOT / "output" / "renders"
 blend.parent.mkdir(parents=True, exist_ok=True); renders.mkdir(parents=True, exist_ok=True)
-cmd = [blender, "--background", "--python", str(script), "--", "--background-image", str(ROOT / "output/assets/scene_background.png"), "--blend-output", str(blend), "--render-dir", str(renders), "--samples", os.getenv("RENDER_SAMPLES", "16")]
+cmd = [blender, "--background", "--python", str(script), "--", "--background-image", str(ROOT / "output/assets/scene_background.png"), "--blend-output", str(blend), "--render-dir", str(renders), "--samples", os.getenv("RENDER_SAMPLES", "16"), "--shot", os.getenv("SHOT", "wide")]
 subprocess.run(cmd, check=True)
 print("Blender POC finished:", blend)
 frames = sorted(renders.glob("frame_*.png"))

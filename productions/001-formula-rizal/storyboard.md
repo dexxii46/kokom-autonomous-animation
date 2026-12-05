@@ -19,7 +19,7 @@ Setting: one simple 3D bedroom (bed, bedside lamp, small table), soft night ligh
 ## Assets
 - Gemini background: 1 bedroom background plate for all scenes (Phase 1 needs only this one image).
 - Blender props to model later: bed, lamp, phone, prayer beads, alarm clocks, letter blocks.
-- Voiceover: ElevenLabs Malay narration (Phase 2; ~620 characters).
+- Voiceover: ElevenLabs cloned voice "Suara Aku" (`hkFe0NQxVRn7UQ6sL1FT`), Malay, ~620 characters (Phase 2).
 
 ## Phase 1 POC (5 seconds)
 Scene 1 (hook) + start of scene 2, using the bedroom background.
